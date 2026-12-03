@@ -1,19 +1,10 @@
 <script setup>
-const props = defineProps({
-  eyebrow: String,
-  title: String,
-});
+defineProps({ eyebrow: String, title: String, headingId: String })
 </script>
 
 <template>
-  <div class="mb-8">
-    <p
-      class="text-sm font-semibold uppercase tracking-[0.35em] text-violet-600 dark:text-violet-400"
-    >
-      {{ props.eyebrow }}
-    </p>
-    <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">
-      {{ props.title }}
-    </h2>
+  <div class="section-title">
+    <p v-if="eyebrow" class="eyebrow">{{ eyebrow }}</p>
+    <h2 :id="headingId">{{ title }}</h2>
   </div>
 </template>

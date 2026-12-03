@@ -2,12 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+    <meta name="description" content="Kimhak Im is a Year 4 Management Information Systems student at Paragon International University. Explore his software projects and cloud deployment coursework." />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Kimhak Im | Developer Portfolio" />
+    <meta property="og:description" content="Software projects and cloud deployment coursework by Kimhak Im, a Year 4 MIS student at Paragon International University." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Kimhak Im | Developer Portfolio</title>
+    <script>
+      const preferredTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      let savedTheme
+      try {
+        savedTheme = localStorage.getItem('portfolio-theme')
+      } catch {
+        // Use the system preference when storage is unavailable.
+      }
+      const initialTheme = ['dark', 'light'].includes(savedTheme) ? savedTheme : preferredTheme
+      document.documentElement.dataset.theme = initialTheme
+      document.documentElement.classList.toggle('dark', initialTheme === 'dark')
+    </script>
   </head>
   <body>
     <div id="app"></div>
+    <noscript>Kimhak Im is a Year 4 Management Information Systems student at Paragon International University. <a href="mailto:imkimhak18@gmail.com">Email Kimhak Im</a>.</noscript>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
